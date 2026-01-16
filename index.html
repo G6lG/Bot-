@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioLibrary — легальные аудиокниги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🎧 AudioLibrary</h1>
+                <p class="tagline">Легальное скачивание аудиокниг и подкастов</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Найти аудиокнигу</h2>
+                <form id="urlForm" class="input-form">
+                    <div class="input-wrapper">
+                        <input 
+                            type="url" 
+                            id="urlInput" 
+                            placeholder="Вставьте ссылку: youtube.com, spotify.com, archive.org..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="validateBtn" class="btn btn-primary">
+                            <span>Проверить</span>
+                        </button>
+                    </div>
+                    <div id="errorMessage" class="error-message"></div>
+                </form>
+            </section>
+
+            <!-- Metadata Section -->
+            <section id="metadataSection" class="metadata-section hidden">
+                <div class="metadata-card">
+                    <div class="metadata-header">
+                        <h3 id="metadataTitle">—</h3>
+                        <span id="metadataSource" class="source-badge">—</span>
+                    </div>
+                    <div class="metadata-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Длительность:</span>
+                            <span id="metadataDuration">—</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Источник:</span>
+                            <span id="metadataProvider">—</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Статус:</span>
+                            <span id="metadataStatus" class="status-legal">✓ Легально доступно</span>
+                        </div>
+                    </div>
+                    <div class="legal-note" id="legalNote"></div>
+                    <div class="action-buttons">
+                        <button id="saveBtn" class="btn btn-secondary">💾 Сохранить</button>
+                        <button id="downloadBtn" class="btn btn-success hidden">⬇️ Скачать</button>
+                        <button id="openBtn" class="btn btn-info">🔗 Открыть</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <div class="history-header">
+                    <h2>Последние ссылки</h2>
+                    <button id="clearHistoryBtn" class="btn-clear">×</button>
+                </div>
+                <div id="historyList" class="history-list empty">
+                    <p class="empty-state">История пуста. Добавьте первую ссылку!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>✓ Поддерживается: YouTube, Spotify, Archive.org, Apple Podcasts и другие</p>
+            <p style="font-size: 0.85rem; margin-top: 10px; opacity: 0.7;">
+                Используйте только материалы, на которые у вас есть права или которые находятся в public domain.
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
